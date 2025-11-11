@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakwas Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Comic Sans MS, cursive, sans-serif;
+        }
+        
+        body {
+            background-color: #ff00ff;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2300ffff"/><circle cx="50" cy="50" r="40" fill="%23ffff00"/></svg>');
+            color: #00ff00;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+            padding: 20px;
+            text-align: center;
+            border: 10px dotted black;
+            position: relative;
+            animation: header-animation 2s infinite;
+        }
+        
+        @keyframes header-animation {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            text-shadow: 5px 5px 0px purple, -5px -5px 0px cyan;
+            transform: skew(-20deg);
+        }
+        
+        .marquee-container {
+            background-color: black;
+            color: yellow;
+            padding: 10px;
+            border: 3px dashed red;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .marquee {
+            white-space: nowrap;
+            animation: marquee 10s linear infinite;
+            font-size: 24px;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        
+        .main-content {
+            width: 30%;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border: 5px double yellow;
+            transform: rotate(3deg);
+        }
+        
+        .sidebar {
+            width: 65%;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border: 8px ridge #ff00ff;
+            transform: rotate(-2deg);
+        }
+        
+        .blinking-text {
+            animation: blink 0.5s infinite;
+            font-weight: bold;
+            font-size: 22px;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        .button {
+            background: linear-gradient(to bottom, #ff0000, #0000ff);
+            color: white;
+            padding: 15px 30px;
+            border: 3px groove #00ff00;
+            border-radius: 50px 0 50px 0;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            transform: skew(20deg);
+            transition: all 0.1s;
+        }
+        
+        .button:hover {
+            background: linear-gradient(to top, #ffff00, #ff00ff);
+            transform: scale(1.5) rotate(180deg);
+            color: black;
+        }
+        
+        .image-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            border: 10px inset #00ffff;
+            filter: hue-rotate(90deg) contrast(200%) brightness(150%);
+        }
+        
+        .form-group {
+            margin: 15px 0;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 20px;
+            text-decoration: underline;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: #ffff00;
+            color: #ff00ff;
+            border: 3px wavy #0000ff;
+            font-size: 18px;
+        }
+        
+        .footer {
+            background: repeating-linear-gradient(
+                45deg,
+                #ff0000,
+                #ff0000 10px,
+                #0000ff 10px,
+                #0000ff 20px
+            );
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 15px solid #00ff00;
+            position: relative;
+        }
+        
+        .counter {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background-color: black;
+            color: lime;
+            padding: 10px;
+            border: 2px solid red;
+            font-size: 20px;
+            z-index: 1000;
+        }
+        
+        .random-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .shape {
+            position: absolute;
+            background-color: rgba(255, 255, 0, 0.5);
+            border: 2px dashed red;
+        }
+        
+        .visitor-counter {
+            font-size: 24px;
+            color: #ff00ff;
+            background-color: black;
+            padding: 10px;
+            border: 3px dotted white;
+            display: inline-block;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="random-shapes" id="shapes-container"></div>
+    
+    <div class="header">
+        <h1>WELCOME TO MY BAKWAS WEBSITE!</h1>
+        <p class="blinking-text">THE BEST BAKWAS WEBSITE ON THE INTERNET!!!</p>
+    </div>
+    
+    <div class="marquee-container">
+        <div class="marquee">
+            ⚠️ ATTENTION! THIS IS A BAKWAS WEBSITE! DO NOT TAKE IT SERIOUSLY! ⚠️ SPECIAL OFFER: CLICK EVERYTHING! ⚠️
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <h2 style="text-decoration: underline wavy red;">MAIN CONTENT AREA</h2>
+            <p>This is where the main content would go if this wasn't a bakwas website.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.</p>
+            <div class="image-container">
+                <img src="https://via.placeholder.com/400x200/ff00ff/ffffff?text=BAKWAS+IMAGE" alt="Bakwas Image">
+            </div>
+            <button class="button">CLICK ME FOR NO REASON!</button>
+            <button class="button">ANOTHER USELESS BUTTON</button>
+        </div>
+        
+        <div class="sidebar">
+            <h2 style="color: cyan; text-shadow: 2px 2px 0px black;">SIDEBAR WITH IMPORTANT NOTHING</h2>
+            <p>This sidebar contains absolutely vital information that you don't need to know.</p>
+            
+            <div class="visitor-counter">
+                VISITORS: <span id="counter">999999</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Your Name (Why do we need this?):</label>
+                <input type="text" id="name" placeholder="Enter your name here...">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email (We'll probably spam you):</label>
+                <input type="email" id="email" placeholder="your.email@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message (We won't read it):</label>
+                <textarea id="message" rows="5" placeholder="Type your message here..."></textarea>
+            </div>
+            
+            <button class="button">SUBMIT FORM TO NOWHERE</button>
+            
+            <div style="margin-top: 30px;">
+                <h3 class="blinking-text">USEFUL LINKS:</h3>
+                <ul style="list-style-type: none;">
+                    <li><a href="#" style="color: lime; text-decoration: overline;">Home Page</a></li>
+                    <li><a href="#" style="color: yellow; text-decoration: line-through;">About Us</a></li>
+                    <li><a href="#" style="color: cyan; text-decoration: underline dotted;">Services</a></li>
+                    <li><a href="#" style="color: magenta; text-decoration: overline underline;">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2023 BAKWAS WEBSITE CORPORATION. ALL RIGHTS RESERVED. MAYBE.</p>
+        <p>This website is proudly bakwas since its creation.</p>
+    </div>
+    
+    <div class="counter">
+        Page Views: <span id="views">0</span>
+    </div>
+
+    <script>
+        // Create random shapes
+        const shapesContainer = document.getElementById('shapes-container');
+        for (let i = 0; i < 20; i++) {
+            const shape = document.createElement('div');
+            shape.classList.add('shape');
+            shape.style.width = Math.random() * 100 + 50 + 'px';
+            shape.style.height = Math.random() * 100 + 50 + 'px';
+            shape.style.top = Math.random() * 100 + '%';
+            shape.style.left = Math.random() * 100 + '%';
+            shape.style.backgroundColor = `rgba(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255}, 0.3)`;
+            shape.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            shape.style.transform = `rotate(${Math.random() * 360}deg)`;
+            shapesContainer.appendChild(shape);
+        }
+        
+        // Counter animation
+        let views = 0;
+        const viewsElement = document.getElementById('views');
+        setInterval(() => {
+            views += Math.floor(Math.random() * 5);
+            viewsElement.textContent = views;
+        }, 1000);
+        
+        // Make buttons more interactive
+        document.querySelectorAll('.button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.background = `linear-gradient(to right, #${Math.floor(Math.random()*16777215).toString(16)}, #${Math.floor(Math.random()*16777215).toString(16)})`;
+                alert('You clicked a button! Nothing happens!');
+            });
+        });
+        
+        // Change background color randomly
+        setInterval(() => {
+            document.body.style.backgroundColor = `#${Math.floor(Math.random()*16777215).toString(16)}`;
+        }, 5000);
+    </script>
+</body>
+</html>
